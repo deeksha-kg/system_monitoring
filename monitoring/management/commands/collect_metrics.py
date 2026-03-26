@@ -1,5 +1,8 @@
+import os
+import django
 from django.core.management.base import BaseCommand
 from monitoring.utils import collect_and_store_metrics
+
 
 class Command(BaseCommand):
     help="Collect system metrics"

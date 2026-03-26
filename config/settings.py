@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-!2jraki_(!8v9*$9_lq*#@mj_p+8_btvedr4l&xdoze_c9oft9
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["65.1.38.118"]
 
 
 # Application definition
@@ -118,8 +118,4 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-REST_FRAMEWORK={
-    'DEFAULT_AUTHENTICATION_CLASSES':(
-        'rest_framework_simplejwt.authentication.JWTAuthentication',
-    ),
-}
+

@@ -18,7 +18,6 @@ def collect_metrics_view(request):
     return Response(serializer.data)
 
 @api_view(['GET'])
-@permission_classes([IsAuthenticated])
 def get_alerts(request):
     alerts=Alert.objects.all().order_by('-created_at')
     serializer=AlertSerializer(alerts,many=True)
