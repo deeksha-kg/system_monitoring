@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-!2jraki_(!8v9*$9_lq*#@mj_p+8_btvedr4l&xdoze_c9oft9
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["65.1.38.118"]
+ALLOWED_HOSTS = ["65.1.38.118","127.0.0.1"]
 
 
 # Application definition
@@ -49,6 +49,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'monitoring.middleware.RequestLoggingMiddleware',
 ]
 
 ROOT_URLCONF = 'config.urls'

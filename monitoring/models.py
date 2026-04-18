@@ -25,4 +25,35 @@ class Alert(models.Model):
     def __str__(self):
         return self.message
 
-    
+class RequestMetric(models.Model):
+    ip=models.GenericIPAddressField()
+    path=models.CharField(max_length=255)
+    method=models.CharField(max_length=10)
+    status_code=models.IntegerField()
+    duration=models.FloatField()
+    user_agent=models.TextField(null=True,blank=True)
+    timestamp=models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"IP: {self.ip}, path: {self.path}, method: {self.method},status: {self.status_code}, duration: {self.duration}"
+
+class NginxLog(models.Model):
+    ip=models.GenericIPAddressField()
+    path=models.CharField(max_length=255)
+    status_code=models.IntegerField()
+    response_size=models.IntegerField()
+    user_agent=models.TextField(null=True,blank=True)
+    timestamp=models.DateTimeField()
+
+    def __str__(self):
+        return f"{self.ip} {self.path} {self.status_code}"
+
+class NetworkConnection(models.Model):
+    local_ip=models.GenericIPAddressField()
+    local_port=models.IntegerField()
+    remote_ip=models.GenericIPAddressField()
+    remote_port=models.IntegerField()
+    status=models.CharField(max_length=50)
+    pid=models.IntegerField(null=True,blank=True)
+    process_name=models.CharField(max_length=100,null=True,blank=True)
+    timestamp=models.DateTimeField(auto_now_add=True)     

@@ -1,0 +1,150 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Full Monitoring Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        pre {
+            background: #020617;
+            padding: 10px;
+            max-height: 250px;
+            overflow: auto;
+        }
+
+        .big {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .alert {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📊 Complete Monitoring Dashboard</h1>
+
+<div class="grid" id="dashboard"></div>
+
+<script>
+
+// 🔥 ALL your endpoints
+const endpoints = [
+    {name: "Overall Metrics", url: "/api/overall_metrics/"},
+    {name: "Alerts", url: "/api/alerts/"},
+    {name: "Process Metrics", url: "/api/process_metrics/"},
+    {name: "Requests per Minute", url: "/api/requests-per-minute/"},
+    {name: "Top IPs", url: "/api/top-ips/"},
+    {name: "Error Rate", url: "/api/error-rate/"},
+    {name: "Slow Endpoints", url: "/api/slow-endpoints/"},
+    {name: "Requests 24 Hours", url: "/api/request_24_hours/"},
+    {name: "Nginx Requests per Minute", url: "/api/nginx_requests_per_minute/"},
+    {name: "Nginx Top IPs", url: "/api/nginx_top_ips/"},
+    {name: "Nginx Top Paths", url: "/api/nginx_top_paths/"},
+    {name: "Active Connections", url: "/api/active_connections_count/"},
+    {name: "Connections by Process", url: "/api/connections_by_process/"},
+    {name: "Top Active IPs", url: "/api/top_ips_among_active_connections/"},
+    {name: "Open Ports", url: "/api/open_ports/"},
+    {name: "Connection Trend", url: "/api/connection_trend/"},
+    {name: "Suspicious IPs", url: "/api/suspicious_ips/"}
+];
+
+const dashboard = document.getElementById("dashboard");
+
+// create cards
+endpoints.forEach(ep => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+        <h3>${ep.name}</h3>
+        <div class="content big">Loading...</div>
+    `;
+
+    dashboard.appendChild(card);
+    ep.element = card.querySelector(".content");
+});
+
+// fetch function
+async function fetchData(url) {
+    const res = await fetch(url);
+    return await res.json();
+}
+
+// render logic (handles ALL types)
+function renderData(data, element) {
+
+    // number case
+    if (typeof data === "number") {
+        element.innerText = data;
+        return;
+    }
+
+    // object with single key
+    if (typeof data === "object" && !Array.isArray(data)) {
+
+        const values = Object.values(data);
+
+        // if only one value → show big
+        if (values.length === 1 && typeof values[0] !== "object") {
+            element.innerText = values[0];
+        } else {
+            element.innerText = JSON.stringify(data, null, 2);
+        }
+
+        return;
+    }
+
+    // array case
+    if (Array.isArray(data)) {
+        element.innerText = JSON.stringify(data, null, 2);
+    }
+}
+
+// update all cards
+async function updateDashboard() {
+    for (let ep of endpoints) {
+        try {
+            const data = await fetchData(ep.url);
+            renderData(data, ep.element);
+        } catch (e) {
+            ep.element.innerText = "Error loading data";
+        }
+    }
+}
+
+// initial load
+updateDashboard();
+
+
+</script>
+
+</body>
+</html>
+```
